@@ -20,7 +20,7 @@ namespace Openmeteo_Wpf
     public partial class MainWindow : Window
     {
         Hetnapos hetnapos = null;
-        String hetnapos_url = "https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m";
+        String hetnapos_url = "https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m,precipitation";
         public MainWindow()
         {
             InitializeComponent();
@@ -52,6 +52,7 @@ namespace Openmeteo_Wpf
                     int index = nap.SelectedIndex * 24 + ora.SelectedIndex;
 
                     fok.Content = hetnapos.hourly.temperature_2m[index] + "°C";
+                    csap.Content = hetnapos.hourly.precipitation[index] + " mm";
                 }
                 catch(ArgumentOutOfRangeException ex)
                 {

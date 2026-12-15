@@ -19,5 +19,7 @@ namespace Openmeteo_Wpf.Model
     {
         public List<string> time { get; set; }
         public List<double> temperature_2m { get; set; }
+        //precipitation
+        public List<double> precipitation { get; set; }
     }
 }
